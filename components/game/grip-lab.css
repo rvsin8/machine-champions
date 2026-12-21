@@ -1,0 +1,13 @@
+.grip-open{display:block;margin:1rem auto;width:max-content;max-width:100%;color:#9af3c3;text-decoration:underline;padding:.7rem}
+.grip-lab{max-width:65rem;margin:auto;padding:1.4rem clamp(1rem,4vw,4rem) 4rem;color:#f1fff8;background:#152c28;line-height:1.55;min-height:100vh}
+.grip-lab h1{font-size:clamp(2.7rem,7vw,6rem);line-height:.94;letter-spacing:-.065em;margin:.3em 0}
+.grip-lab .grip-kicker{font:800 .8rem/1.6 monospace;text-transform:uppercase;color:#9af3c3;margin-top:2rem}
+.grip-lab a{text-decoration:underline;color:#9af3c3}
+.grip-lab :focus-visible{outline:3px solid #ffe08d;outline-offset:4px}
+.grip-lab fieldset{margin:1.25rem 0;padding:.75rem;border:1px solid #6a988a;display:flex;flex-wrap:wrap;gap:.6rem}
+.grip-lab legend{padding:0 .5rem;font-weight:800}.grip-lab label{display:flex;align-items:center;min-height:44px;padding:.35rem .6rem;gap:.35rem;border:1px solid #6a988a}
+.grip-lab button{background:#9af3c3;color:#132d28;border:1px solid transparent;padding:.6rem .8rem;min-height:44px;font-weight:850}
+.grip-lab button:disabled{opacity:.65}.grip-lab .grip-reset{background:transparent;color:#9af3c3;border-color:#9af3c3;margin:.4rem}
+.grip-lab section,.grip-lab [role=status]{margin-top:1rem}.grip-lab h2{font-size:1.55rem;font-weight:850}
+.grip-table{overflow:auto}.grip-table table{border-collapse:collapse;margin:.75rem 0;width:100%;min-width:26rem}.grip-table caption{text-align:left;font-weight:800}
+.grip-table th,.grip-table td{text-align:left;border-bottom:1px solid #6a988a;padding:.52rem}

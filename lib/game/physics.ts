@@ -23,7 +23,7 @@ export const COURSE = {
  barrier:{position:[43,.55,0] as Vec3,size:[.35,1.1,5.6] as Vec3},
 };
 
-export type SimulationOptions = { difficulty?:'standard'|'hard'; maxSeconds?:number; record?:boolean; budget?:number; courseVersion?:string };
+export type SimulationOptions = { difficulty?:'standard'|'hard'; maxSeconds?:number; record?:boolean; budget?:number; courseVersion?:string; labWheelGrip?:number };
 export type Simulation = { step:()=>SimulationSnapshot; snapshot:()=>SimulationSnapshot; dispose:()=>void };
 const DT=1/60;
 const v=(a:Vec3)=>new CANNON.Vec3(...a);
@@ -43,6 +43,7 @@ export function configureContactFriction(world:CANNON.World,timestep:number):voi
 
 /** Both live playback and official trials use this identical fixed-step simulation. */
 export function createSimulation(design:Design,options:SimulationOptions={}):Simulation {
+ if(options.labWheelGrip!==undefined && (![0.15,3.5].includes(options.labWheelGrip) || options.courseVersion===LEGACY_COURSE_VERSION))throw new Error('Invalid Grip Lab setting');
  if(options.courseVersion===LEGACY_COURSE_VERSION)return createLegacySimulation(design,options);
  if(options.courseVersion&&options.courseVersion!==COURSE_VERSION)throw new Error('This course version is not supported. Start a new tournament.');
  const validation=validateDesign(design,options.budget??100,COURSE_VERSION);
@@ -103,7 +104,7 @@ export function createSimulation(design:Design,options:SimulationOptions={}):Sim
  chassis.inertia.copy(inertia);chassis.invInertia.set(1/inertia.x,1/inertia.y,1/inertia.z);chassis.updateInertiaWorld(true);
  const vehicle=new CANNON.RaycastVehicle({chassisBody:chassis,indexRightAxis:2,indexUpAxis:1,indexForwardAxis:0});
  for(const p of wheelParts){
-  vehicle.addWheel({radius:PARTS[p.kind].size[1]/2,directionLocal:new CANNON.Vec3(0,-1,0),axleLocal:new CANNON.Vec3(0,0,1),chassisConnectionPointLocal:new CANNON.Vec3(p.position[0]-center.x,p.position[1]-center.y,p.position[2]-center.z),suspensionRestLength:restLength,suspensionStiffness:65,dampingRelaxation:5.5,dampingCompression:5,frictionSlip:3.5,maxSuspensionForce:10000,rollInfluence:1,maxSuspensionTravel:.22,customSlidingRotationalSpeed:-5,useCustomSlidingRotationalSpeed:false});
+  vehicle.addWheel({radius:PARTS[p.kind].size[1]/2,directionLocal:new CANNON.Vec3(0,-1,0),axleLocal:new CANNON.Vec3(0,0,1),chassisConnectionPointLocal:new CANNON.Vec3(p.position[0]-center.x,p.position[1]-center.y,p.position[2]-center.z),suspensionRestLength:restLength,suspensionStiffness:65,dampingRelaxation:5.5,dampingCompression:5,frictionSlip:options.labWheelGrip??3.5,maxSuspensionForce:10000,rollInfluence:1,maxSuspensionTravel:.22,customSlidingRotationalSpeed:-5,useCustomSlidingRotationalSpeed:false});
  }
  vehicle.addToWorld(world);
  const platform=parts.filter(p=>p.kind==='platform').sort((a,b)=>b.position[1]-a.position[1])[0];

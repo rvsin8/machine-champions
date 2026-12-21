@@ -39,3 +39,8 @@ These times came from the application’s deterministic `mc-course-2` simulation
 The editor offers a parts list, labeled position inputs and movement buttons so repositioning does not require dragging. There are keyboard undo shortcuts, reduced-motion styling, and a software 3D fallback. This is not a blanket accessibility claim.
 
 The shipped code is a curated offline subset; dependency versions are unchanged from v4. The locally rebuilt HTML is not claimed byte-for-byte identical to the Site’s generated offline asset. The recorded lockfile audit flags a high-severity, transitive **build-tool** dependency, `source-map-js@1.2.1` (npm advisory 1241209, via PostCSS/Tailwind). Review and retest the toolchain update before public-source publication. No vulnerability fix is claimed in this snapshot.
+
+### Grip Lab (review branch)
+Open the offline build using `#grip-lab` or the Grip Lab link. Predict which tire-grip setting will move the cargo farther, then run the same Scout, cargo, obstacles and land course twice. The lab uses a 10-second cap and the actual Cannon physics engine. It records no classroom entries and does not change normal tournament settings or add air/water simulation.
+
+`node tests/grip-check.mjs` checks the paired outcome and repeatability, unchanged standard physics, and rejection of invalid settings.

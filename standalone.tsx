@@ -1,6 +1,7 @@
 import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, Download, RotateCcw, Wrench } from 'lucide-react';
+import GripLab from './components/game/GripLab';
 import MachineChampions from './components/game/MachineChampions';
 import TeacherGuide from './app/teacher-guide/page';
 import './app/globals.css';
@@ -28,13 +29,19 @@ class OfflineErrorBoundary extends Component<{ children: ReactNode }, { error: s
 }
 
 function OfflineApp() {
+  const [lab,setLab]=useState(()=>window.location.hash==='#grip-lab');
+  useEffect(()=>{
+    const sync=()=>setLab(window.location.hash==='#grip-lab');
+    window.addEventListener('hashchange',sync);
+    return ()=>window.removeEventListener('hashchange',sync);
+  },[]);
   const [showGuide, setShowGuide] = useState(() => guideHashes.has(window.location.hash));
-  const [gameOpened, setGameOpened] = useState(() => !guideHashes.has(window.location.hash));
+  const [gameOpened, setGameOpened] = useState(() => !guideHashes.has(window.location.hash) && window.location.hash!=='#grip-lab');
   useEffect(() => {
     const update = () => {
       const guide = guideHashes.has(window.location.hash);
       setShowGuide(guide);
-      if (!guide) setGameOpened(true);
+      if (!guide && window.location.hash !== '#grip-lab') setGameOpened(true);
       if (window.location.hash === '#teacher-guide' || !guide) window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', update);
@@ -52,8 +59,9 @@ function OfflineApp() {
     if (href === '/teacher-guide') { event.preventDefault(); window.location.hash = 'teacher-guide'; }
     if (href === '/') { event.preventDefault(); window.location.hash = ''; setGameOpened(true); setShowGuide(false); window.scrollTo(0, 0); }
   }}>
-    <div hidden={showGuide}>{gameOpened&&<MachineChampions />}</div>
+    <div hidden={showGuide||lab}>{gameOpened&&<MachineChampions />}</div>
     {showGuide && <TeacherGuide />}
+    {lab ? <GripLab/> : <a className="grip-open" href="#grip-lab">Grip Lab · change one variable</a>}
   </div>;
 }
 
