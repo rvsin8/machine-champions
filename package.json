@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build-offline.mjs",
-    "test": "node tests/run-physics-check.mjs && node tests/run-physics-scale-check.mjs",
+    "test": "node tests/run-physics-check.mjs && node tests/run-physics-scale-check.mjs && node tests/grip-check.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
