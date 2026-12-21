@@ -22,6 +22,10 @@ npm test
 
 Open `public/machine-champions-offline.html` in a desktop browser. The HTML needs no room code or server for practice. Unlock a design question by changing **one** thing, like wheel track or cargo height, then run the same course again.
 
+## Try next: Grip Lab
+
+Before touching the machine, ask the class which tires will carry the cargo farther. The [Grip Lab review build](https://github.com/rvsin8/machine-champions/tree/80ac496f7d592c0bdc141905b33fad99b3c2124e) runs the same Scout, cargo, and course with two grip settings. At the 10-second cutoff, lower grip reached 45.666 m and three checkpoints; standard grip reached 46.093 m and four. Neither delivered the cargo. The paired test runs as part of `npm test` in that review build. This is a land simulation, not a measured vehicle result or a change to the hosted game.
+
 ## What the build actually does
 
 The broader lesson can compare dynamics on land, in air, and on water. This implementation is the **land lab**: motorized wheels, suspension, ramps, floor friction, and a cargo box that must be carried or pushed to the finish. There are no playable flight or water lanes.
@@ -38,4 +42,4 @@ These times came from the application’s deterministic `mc-course-2` simulation
 
 The editor offers a parts list, labeled position inputs and movement buttons so repositioning does not require dragging. There are keyboard undo shortcuts, reduced-motion styling, and a software 3D fallback. This is not a blanket accessibility claim.
 
-The shipped code is a curated offline subset; dependency versions are unchanged from v4. The locally rebuilt HTML is not claimed byte-for-byte identical to the Site’s generated offline asset. The recorded lockfile audit flags a high-severity, transitive **build-tool** dependency, `source-map-js@1.2.1` (npm advisory 1241209, via PostCSS/Tailwind). Review and retest the toolchain update before public-source publication. No vulnerability fix is claimed in this snapshot.
+The shipped code is a curated offline subset; dependency versions are unchanged from v4. The locally rebuilt HTML is not claimed byte-for-byte identical to the Site’s generated offline asset. The recorded lockfile audit flags a high-severity, transitive **build-tool** dependency, `source-map-js@1.2.1` (npm advisory 1241209, via PostCSS/Tailwind). Review and retest a toolchain update before adopting it. No vulnerability fix is claimed in this snapshot.
