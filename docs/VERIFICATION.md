@@ -1,0 +1,8 @@
+# Private review record
+
+- Pinned to Site v4 source `efbf27e16442fd5d07a9bc42678609842966a139`; 39 original source/license/font/lock blobs matched Git object IDs. The README, package scripts, and ignore rules are intentionally adapted to the offline subset.
+- The candidate builds and typechecks on Node 22.23.4. Rebuilt JavaScript is byte-identical to the JavaScript in the separate full-source rebuild. Generated CSS differs because the portable subset scans fewer inputs; no byte identity is claimed for the Site’s packed HTML.
+- Current course `mc-course-2`: deterministic physics includes calibrated carry and push deliveries. Ran the 27-case friction check and 300 official physics attempts across 100 synthetic entries. This is not live-network or student-outcome validation.
+- Anonymous, isolated Mac headless Chrome checks at 1450 and 390 CSS pixels: the labeled scene mounted, Escape restored focus, inspector movement worked without dragging, keyboard undo reverted it, practice displayed countdown and the running HUD, and horizontal overflow was absent. No full browser race finish, physical phone, screen-reader or controller testing. Initial narrow capture displayed the 3D vehicle; desktop headless captures did not visibly paint the full 3D scene, including once when forced to the shipped software renderer. This is a preview limitation, not established behavior in desktop Chrome with a display.
+- Source package includes no classroom database, roster, student entries, access credentials, hosted room server, internal diagnostics, or deployment configuration.
+- One build-time package advisory remains open in the unchanged v4 lockfile. Do not represent this review as publication or production security clearance.
