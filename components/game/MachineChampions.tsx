@@ -301,16 +301,17 @@ export default function MachineChampions() {
     function modify(fn: (d: Design) => Design) { if (!editable||!constructionOpenNow()) {
         notify('This design is locked. Start a new practice session to edit.');
         return;
-    } setHistory(h => [...h.slice(-39), cloneDesign(designRef.current)]); setFuture([]); const next = fn(cloneDesign(designRef.current)); commitDraft(next);setInspectDesign(null); setView('build'); setRunResult(null); setRunState('idle'); setSnapshot(null); }
+    } const before = cloneDesign(designRef.current); // Copy now: React may run the updater after commitDraft has moved the ref on.
+    setHistory(h => [...h.slice(-39), before]); setFuture([]); const next = fn(cloneDesign(designRef.current)); commitDraft(next);setInspectDesign(null); setView('build'); setRunResult(null); setRunState('idle'); setSnapshot(null); }
     function commitDraft(next:Design){if(!constructionOpenNow()){notify('The build window is closed. The locked machine is preserved.');return;}localEditRevision.current++;setDesign(next);designRef.current=next;if (editingEntryId && sessionRef.current?.mode === 'local' && roomRef.current) {
         const r = { ...roomRef.current, entries: roomRef.current.entries.map(e => e.id === editingEntryId ? { ...e, design: cloneDesign(next), ready: false } : e) };
         setRoom(r);
         roomRef.current = r;
     }}
     function undo() { if (!history.length || !editable)
-        return; setFuture(f => [cloneDesign(designRef.current), ...f]); commitDraft(cloneDesign(history.at(-1)!)); setHistory(h => h.slice(0, -1)); setView('build'); setSelectedId(null); }
+        return; const current = cloneDesign(designRef.current); setFuture(f => [current, ...f]); commitDraft(cloneDesign(history.at(-1)!)); setHistory(h => h.slice(0, -1)); setView('build'); setSelectedId(null); }
     function redo() { if (!future.length || !editable)
-        return; setHistory(h => [...h, cloneDesign(designRef.current)]); commitDraft(cloneDesign(future[0])); setFuture(f => f.slice(1)); setView('build'); }
+        return; const current = cloneDesign(designRef.current); setHistory(h => [...h, current]); commitDraft(cloneDesign(future[0])); setFuture(f => f.slice(1)); setView('build'); }
     function addPart(kind: PartKind) { if (cost + PARTS[kind].cost > currentSettings.budget) {
         notify(`That part needs ${PARTS[kind].cost} points. Free up some budget first.`);
         return;
