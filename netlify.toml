@@ -1,0 +1,20 @@
+# Publishes the offline edition as a static page. No server, database or functions.
+# Shared classroom rooms stay on the existing hosted edition.
+[build]
+  command = "npm run build && mkdir -p dist && cp public/machine-champions-offline.html dist/index.html"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The hosted edition serves the guide at this path. Here it is a section of the page.
+[[redirects]]
+  from = "/teacher-guide"
+  to = "/#teacher-guide"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
