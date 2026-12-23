@@ -332,7 +332,7 @@ export default function MachineChampions() {
     function remove() { if (!selected)
         return; modify(d => ({ ...d, parts: d.parts.filter(p => p.id !== selected.id) })); setSelectedId(null); }
     useEffect(() => { const key = (e: KeyboardEvent) => { if ((e.target as HTMLElement).closest('input,textarea,select') || modal)
-        return; if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+        return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         e.shiftKey ? redo() : undo();
     } if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
