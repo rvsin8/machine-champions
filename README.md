@@ -16,6 +16,7 @@ Node 22.13 or newer:
 
 ```sh
 npm ci
+npm run typecheck
 npm run build
 npm test
 ```

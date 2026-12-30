@@ -1,7 +1,7 @@
 import * as CANNON from 'cannon-es';
 import { COURSE_VERSION, LEGACY_COURSE_VERSION, PARTS, SUSPENSION_REST_LENGTH, costOf, initialPlacement, isWheel, partSize, uid, validateDesign } from './model';
 import { createSimulation as createLegacySimulation } from './physics-legacy';
-import type { Design, Part, ReplayFrame, RunResult, SimulationSnapshot, Transform, Vec3 } from './model';
+import type { Design, ReplayFrame, RunResult, SimulationSnapshot, Transform, Vec3 } from './model';
 
 export type SurfaceSpec = { id:string; position:Vec3; size:Vec3; rotation:Vec3; color:string; kind:'road'|'ramp'|'rough' };
 const surface=(id:string,position:Vec3,size:Vec3,kind:SurfaceSpec['kind']='road',angle=0):SurfaceSpec=>({id,position,size,rotation:[0,0,angle],color:kind==='ramp'?'#f2c965':kind==='rough'?'#9bafbd':'#b9cad5',kind});

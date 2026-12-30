@@ -24,7 +24,9 @@
     },
     "types": [
       "node"
-    ]
+    ],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "include": [
     "app/**/*.tsx",
