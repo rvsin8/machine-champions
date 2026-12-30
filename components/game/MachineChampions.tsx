@@ -1,11 +1,11 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Wrench, Trophy, Flag, Play, Pause, RotateCcw, RotateCw, Copy, Trash2, Undo2, Redo2, Plus, Minus, X, Check, ChevronDown, Download, Upload, Users, Settings2, Timer, Weight, Zap, Maximize2, Move3D, ShieldCheck, LockKeyhole, ArrowUpRight, BookOpen, Volume2, VolumeX, CircleHelp, Package, Mountain, Sparkles, CheckCircle2, AlertTriangle, Save, Eye, LogOut, Gauge, Search, ArrowRight, ChevronRight, ChevronLeft, Monitor, Minimize2, Layers3, Grip, SlidersHorizontal, Wifi, WifiOff, Circle, ChevronUp } from 'lucide-react';
+import { Box, Wrench, Trophy, Flag, Play, Pause, RotateCcw, RotateCw, Copy, Trash2, Undo2, Redo2, Plus, Minus, X, Check, ChevronDown, Download, Upload, Users, Settings2, Timer, Zap, Move3D, ShieldCheck, LockKeyhole, ArrowUpRight, BookOpen, Volume2, VolumeX, CircleHelp, Package, Sparkles, CheckCircle2, AlertTriangle, Save, Eye, LogOut, Gauge, Search, ArrowRight, ChevronRight, Monitor, Minimize2, Layers3, Grip, SlidersHorizontal, Wifi, WifiOff, Circle } from 'lucide-react';
 import Scene, { renderMachineThumbnail, renderPartThumbnail } from './Scene';
-import { COURSE_VERSION, LEGACY_COURSE_VERSION, analyzeDesign, DEFAULT_SETTINGS, PARTS, cloneDesign, costOf, emptyDesign, massOf, starterDesign, uid, validateDesign, type Design, type Entry, type Part, type PartKind, type Phase, type ReplayFrame, type RoomSettings, type RunResult, type SimulationSnapshot, type Tournament, type Vec3 } from '@/lib/game/model';
+import { COURSE_VERSION, LEGACY_COURSE_VERSION, analyzeDesign, DEFAULT_SETTINGS, PARTS, cloneDesign, costOf, emptyDesign, starterDesign, uid, validateDesign, type Design, type Entry, type Part, type PartKind, type Phase, type ReplayFrame, type RoomSettings, type RunResult, type SimulationSnapshot, type Tournament, type Vec3 } from '@/lib/game/model';
 import { COURSE, createSimulation } from '@/lib/game/physics';
 import { compareResults, bestResult, rankEntries, getFirstPlaceTie, resolveSeededTie } from '@/lib/game/tournament';
-import { mergeRoomEnvelope, compactRoomForDevice,shouldAutosaveDesign,sameAutosaveDesign, type RoomEnvelope } from './sessionClient';
+import { mergeRoomEnvelope, compactRoomForDevice,sameAutosaveDesign, type RoomEnvelope } from './sessionClient';
 import {canSyncDraft,shouldAdoptServerDesign,shouldSendCurrentDraft,autosaveRetryDelay} from './sharedAutosave';
 import {readSavedState,readOfficialJournal,storeOfficialResult,removeOfficialResult,findSavedState,writeSavedState,isDesignDraft,isRunSummary,type OfficialOutboxItem} from './deviceStorage';
 import MachineThumbnail from './MachineThumbnail';

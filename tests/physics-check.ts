@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as CANNON from 'cannon-es';
 import {
- COURSE_VERSION, LEGACY_COURSE_VERSION, PARTS, START_ZONE, analyzeDesign, cloneDesign, costOf,
+ COURSE_VERSION, LEGACY_COURSE_VERSION, START_ZONE, analyzeDesign, cloneDesign, costOf,
  initialPlacement, isWheel, partSize, starterDesign, validateDesign,
  type Design, type ReplayFrame, type Transform, type Vec3,
 } from '../lib/game/model';
